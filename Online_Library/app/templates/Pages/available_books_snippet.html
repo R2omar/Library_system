@@ -1,0 +1,36 @@
+{% load static %}
+
+{% if available_books %}
+    {% for book in available_books %}
+        <div class="book-card">
+            <div class="book-image" onclick="window.location.href = '{% url 'book_detail' book.bookID %}'" style="cursor: pointer;">
+                {% if book.image %}
+                    <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                {% else %}
+                    <img src="{% static 'images/default_book_cover.png' %}" alt="No cover available">
+                {% endif %}
+            </div>
+            <div class="book-details">
+                <p class="book-title"><strong>{{ book.title }}</strong></p>
+                <p class="book-status" style="color: green;">Available</p>
+
+                {% if authenticated_user and not authenticated_user.is_admin %}
+                    <form class="borrow-form">
+                        <button type="button"
+                                class="borrow-btn"
+                                data-book-id="{{ book.bookID }}"
+                                data-user-id="{{ authenticated_user.id }}">
+                            Borrow Book
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No available books found{% if query %} for your search "{{ query }}"{% endif %}.</p>
+{% endif %}
+
+<script>
+
+</script>

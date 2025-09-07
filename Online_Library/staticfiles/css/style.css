@@ -1,0 +1,968 @@
+/* ============================================
+   Global Settings & Resets
+============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    line-height: 1.6;
+    color: #343a40;
+    padding: 20px;
+}
+
+/* ============================================
+   Navigation Bar
+============================================ */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: mediumaquamarine;
+    box-shadow: 0 4px 2px -2px gray;
+    z-index: 100;
+}
+
+label.logo,
+.logo a {
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    line-height: 80px;
+    padding: 0 10px;
+}
+
+nav ul {
+    float: right;
+    margin-right: 20px;
+}
+
+nav ul li {
+    display: inline-block;
+    line-height: 80px;
+    margin: 0 5px;
+}
+
+nav ul li a {
+    color: white;
+    font-size: 17px;
+    text-transform: uppercase;
+    padding: 7px 13px;
+    border-radius: 100px;
+    transition: background 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background: rgb(54, 195, 113);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Special hover effect for logout */
+#logOut:hover {
+    color: tomato;
+}
+
+/* Responsive Navigation Button */
+.checkbtn {
+    display: none;
+    font-size: 30px;
+    color: white;
+    float: right;
+    line-height: 80px;
+    margin-right: 40px;
+    cursor: pointer;
+}
+
+#check {
+    display: none;
+}
+
+/* Responsive Menu for Smaller Screens */
+@media (max-width: 500px) {
+    label.logo a {
+        font-size: 25px;
+        padding: 0 15px;
+    }
+    nav ul li a {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .checkbtn {
+        display: block;
+    }
+    nav ul {
+        position: fixed;
+        top: 80px;
+        bottom: 0;
+        left: -100%;
+        width: 100%;
+        max-height: 90vh;
+        background: rgb(14, 178, 96);
+        text-align: center;
+        transition: all 0.5s;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    nav ul li {
+        display: block;
+        width: 100%;
+        margin: 30px 0;
+        line-height: 30px;
+        padding: 0 15px;
+    }
+    nav ul li a {
+        font-size: 18px;
+        display: block;
+        padding: 10px 15px;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+        background: none;
+        color: darkgreen;
+    }
+    #check:checked ~ ul {
+        left: 0;
+    }
+   
+    nav ul::-webkit-scrollbar {
+        width: 6px;
+    }
+    nav ul::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+    }
+    nav ul::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+    }
+    nav ul::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* ============================================
+   Login/Signup Page Specific Styles
+============================================ */
+.header {
+    margin-top: 100px;
+    background-color: mediumaquamarine;
+    color: #fff;
+    padding: 30px 0;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    animation: headerEntrance 1s ease-out;
+    box-shadow: 0 -5px 5px 5px gray;
+}
+
+@keyframes headerEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content_account {
+    width: 305px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 1px solid mediumaquamarine;
+    border-radius: 10px;
+}
+
+#signUpLink {
+    display: block;
+    color: mediumaquamarine;
+    font-weight: bold;
+}
+
+#logInLink {
+    color: mediumaquamarine;
+    font-weight: bold;
+}
+
+.content_account form {
+    display: flex;
+    flex-direction: column;
+}
+
+.content_account form label {
+    margin-top: 10px;
+}
+
+.content_account form input {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid mediumaquamarine;
+    border-radius: 10px;
+}
+
+.content_account form button {
+    padding: 10px;
+    background-color: mediumaquamarine;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 15px;
+}
+
+/* Password Toggle Button */
+.password-container {
+    position: relative;
+}
+
+.password-container button {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    width: 5vw;
+    background-color: white;
+    color: mediumaquamarine;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    transform: translateY(-50%);
+}
+
+/* Role Selector */
+#role {
+    border: 1px solid mediumaquamarine;
+    border-radius: 10px;
+    height: 50px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ============================================
+   Book Cards & Content Sections
+============================================ */
+/* Content Headers */
+.header.content-header {
+    margin-top: 100px;
+    background-color: mediumaquamarine;
+    color: #fff;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Book Container */
+.book-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    justify-content: center;
+}
+
+.book-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Book Card */
+.book-card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    width: 80%;
+}
+
+.book-card img {
+    width: 300px;
+    object-fit: cover;
+}
+
+
+.featured-book-card{
+    background: #fff;   
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    width: 80%;
+}
+.featured-book-card img {
+    width: 300px;
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 20px;
+    flex: 1;
+}
+
+.book-info h2 {
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.book-info p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Buttons for book cards and general links */
+.btn,
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.btn {
+    background-color: mediumaquamarine;
+    color: #fff;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn-primary {
+    background-color: mediumaquamarine;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+/* Responsive Book Card */
+@media (max-width: 768px) {
+    .book-card {
+        flex-direction: column;
+    }
+    .book-card img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* General Content Sections */
+.content {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Section Headings & Paragraphs */
+.introduction,
+.features,
+.cta {
+    margin-bottom: 30px;
+}
+
+.introduction h2,
+.features h2,
+.cta h2 {
+    margin-bottom: 15px;
+    font-size: 28px;
+    color: mediumaquamarine;
+}
+
+.introduction p,
+.features p,
+.cta p {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+/* Features List */
+.features ul {
+    list-style-type: disc;
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.features li {
+    margin-bottom: 10px;
+}
+
+/* Button Groups */
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* ============================================
+   Admin Dashboard Styles
+============================================ */
+.dashboard {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+.summary, .links {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.summary:hover, .links:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.summary h2, .links h2 {
+    color: mediumaquamarine;
+    margin-bottom: 20px;
+    font-size: 24px;
+    border-bottom: 2px solid mediumaquamarine;
+    padding-bottom: 10px;
+}
+
+.summary p {
+    margin: 15px 0;
+    font-size: 18px;
+    color: #343a40;
+}
+
+.summary span {
+    font-weight: bold;
+    color: mediumaquamarine;
+}
+
+/* Links Grid */
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.link-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.link-card:hover {
+    background: rgba(102, 205, 170, 0.1);
+    border-color: mediumaquamarine;
+    transform: scale(1.03);
+}
+
+.link-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    transition: transform 0.3s ease;
+}
+
+.link-card:hover .link-icon {
+    transform: scale(1.1);
+}
+
+.link-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #343a40;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.link-card:hover .link-title {
+    color: mediumaquamarine;
+}
+
+.link-desc {
+    font-size: 14px;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+/* Responsive adjustments for links grid */
+@media (max-width: 768px) {
+    .links-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+   
+    .link-icon {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .links-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   Search Bar
+============================================ */
+.search-bar {
+    display: flex;
+    margin: 0 auto;
+    gap: 10px;
+    background: #fff;
+    justify-content: center;
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px;
+}
+
+.search-bar select,
+.search-bar input {
+    padding: 10px 12px;
+    border: 1px solid mediumaquamarine;
+    border-radius: 30px;
+    outline: none;
+    font-size: 16px;
+    transition: border 0.2s ease;
+}
+
+.search-bar select:focus,
+.search-bar input:focus {
+    border-color: rgb(33, 129, 97);
+}
+
+.search-bar button,
+#add, #edit, #delete {
+    padding: 10px 20px;
+    background: mediumaquamarine;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.search-bar button:hover {
+    background: rgb(33, 129, 97);
+}
+
+@media (max-width: 500px) {
+    .search-bar {
+        flex-direction: column;
+    }
+}
+
+/* ============================================
+   Add Book / Admin Books Forms
+   (Consolidated and simplified for consistency)
+============================================ */
+.admin-books-form {   
+    margin: 20px auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.book-form{
+    max-width: 800px;
+    margin: 20px auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+
+.book-form h2 {
+    color: #333;
+    border-bottom: 1px solid mediumaquamarine;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.book-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.book-form form label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.book-form form input[type="text"],
+.book-form form textarea,
+.book-form form select {
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid mediumaquamarine;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.book-form form textarea
+ {
+    resize: vertical;
+    height: 100px;
+}
+
+.book-form form input[type="submit"] {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: mediumaquamarine;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.book-form form input[type="submit"]:hover
+ {
+    background-color: rgb(33, 129, 97);
+}
+.book-form form input[type="file"]{
+    width: 190px;
+    background-color: mediumaquamarine;
+}
+
+.admin-books-form .books-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px; 
+  }
+  .admin-books-form .books-container .section {
+    width: fit-content;
+    background: #fff;
+    border: 1px solid mediumaquamarine;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+  .admin-books-form .books-container .section h2 {
+    color: #333;
+    border-bottom: 1px solid mediumaquamarine;
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .admin-books-form .books-container .section form {
+    display: flex;
+    flex-direction: column;
+  }
+  .admin-books-form .books-container .section form label {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  #add-description{
+      height: 100px;
+      resize: vertical;
+      
+
+  }
+  .admin-books-form .books-container .section form input[type="text"],
+  .admin-books-form .books-container .section form input[type="number"],
+  .admin-books-form .books-container .section form textarea,
+  .admin-books-form .books-container .section form select {
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid mediumaquamarine;
+    border-radius: 4px;
+    width: 100%;
+  }
+  .admin-books-form .books-container .section form input[type="button"]{
+    margin-top: 20px;
+    height: 40px;
+    background-color: mediumaquamarine;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .admin-books-form .books-container .section form input[type="submit"]{
+    margin-top: 20px;
+    height: 40px;
+    background-color: mediumaquamarine;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .admin-books-form .books-container .section form input[type="submit"]:hover,
+  .admin-books-form .books-container .section form input[type="button"]:hover {
+    background-color: rgb(33, 129, 97);
+  }
+  #Delete:hover{
+    background-color: tomato;
+  }
+  .admin-books-form .books-container .section form .book-image{
+    text-align: center;
+  }
+  .admin-books-form .books-container .section form .book-image img {
+    width: 250px;
+    height: 250px;
+  }
+  .admin-books-form .books-container .section form .BookButtons {
+    display: flex;
+    justify-content: space-between;
+  }
+
+/* ============================================
+   Books List
+============================================ */
+.books-list {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 20px;
+}
+
+.section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 24px;
+    border-bottom: 2px solid mediumaquamarine;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    text-align: center;
+    color: #343a40;
+}
+
+.books-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.book-card {
+    background: #fff;
+    width: 250px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.book-card img {
+    width: 100%;
+    height: auto;
+}
+
+.book-details {
+    width: 100%;
+    padding: 15px;
+}
+
+.book-title {
+    font-size: 20px;
+    margin: 10px 0;
+    color: #343a40;
+}
+
+.book-status {
+    font-size: 16px;
+    color: #6e99be;
+}
+.borrow-btn ,.return-btn{
+    background: mediumaquamarine;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* ============================================
+   Borrowed Books List
+============================================ */
+.borrowed-books-container {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+.borrowed-books-container .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.borrowed-books-container h1 {
+    color: #fff;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.borrowed-books {
+    margin-top: 20px;
+}
+
+.book-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.book-cover {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+    margin-right: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.book-info {
+    flex-grow: 1;
+}
+
+.book-info .book-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.book-info .book-author {
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.due-date {
+    color: #d35400;
+    font-weight: bold;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    font-weight: bold;
+    background-color: #ddffdd;
+    color: #27ae60;
+}
+
+/*
+=========================
+     scroll Button
+=========================
+*/
+#scroll_btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: mediumaquamarine;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+  
+  #scroll_btn:hover {
+    background-color: #3eb489; 
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+
+/* ============================================
+   Footer
+============================================ */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #343a40;
+    color: #fff;
+    margin-top: 20px;
+}
+
+.hide {
+    display: none;
+  }
+  .editable {
+    margin-top: 5px;
+  }
+  

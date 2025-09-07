@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin-Add New Book</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+</head>
+
+<body class="book-form">
+    <div id="navbar-container"></div>
+
+    <header class="header"><h1>Add Book</h1></header>
+    <div id="add-new-book" class="book-form">
+    <h2>Add New Book</h2>
+    <form id="addBookForm" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label for="add-title">Title:</label>
+            {{ form.title }}
+
+            <label for="add-author">Author:</label>
+            {{ form.author }}
+
+            <label for="add-category">Category:</label>
+            {{ form.category }}
+
+            <label for="upload">Upload Book Cover:</label>
+            {{ form.image }}
+
+            <label for="add-description">Description:</label>
+            {{ form.description }}
+
+            <input type="submit" value="Add Book">
+        </form>
+    </div>
+    {% if messages %}
+    {% for message in messages %}
+    <script>
+        alert("{{ message|escapejs }}");
+    </script>
+    {% endfor %}
+{% endif %}
+
+
+    <button id="scroll_btn">^</button>
+
+    <footer class="footer">
+        <p>&copy; 2025 Online Library. All rights reserved.</p>
+    </footer>
+
+    
+</body>
+</html>
+{% endblock %}

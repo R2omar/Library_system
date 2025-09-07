@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="borrowed-books-container">
+  <div class="container">
+    <header class="header"><h1>Your Borrowed Books</h1></header>
+
+    <div class="borrowed-books">
+      {% if borrowed_books %}
+        {% for borrowed_book in borrowed_books %}
+          {% with book=borrowed_book.book %}
+          <div class="book-item" id="borrowed-book-{{ book.bookID }}">
+            <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-cover">
+            <div class="book-info">
+              <div class="book-title">{{ book.title }}</div>
+              <div class="book-author">{{ book.author }}</div>
+              <div>Borrowed: {{ borrowed_book.borrow_date|date:"Y-m-d" }}</div>
+              <div class="due-date">
+                Due: {{ borrowed_book.due_date|default_if_none:"N/A" }}
+              </div>
+              
+              {% if borrowed_book.due_date %}
+                {% if borrowed_book.due_date < today %}
+                  <div class="overdue" style="background-color:#ffdddd; color:#e74c3c;">This book is overdue!</div>
+                {% else %}
+                  <div class="on-time" style="background-color:#ddffdd; color:#27ae60;">This book is not overdue.</div>
+                {% endif %}
+              {% else %}
+                <div class="no-due-date">No due date available.</div>
+              {% endif %}
+
+              
+              <button type="button" class="return-btn" data-book-id="{{ book.bookID }}">Return</button>
+            </div>
+          </div>
+          {% endwith %}
+        {% endfor %}
+      {% else %}
+        <p style="text-align: center">You have no borrowed books.</p>
+      {% endif %}
+    </div>
+
+    <a href="{% url 'book_list' %}" class="btn btn-secondary">Back to Book List</a>
+  </div>
+
+  <button id="scroll_btn">^</button>
+  <footer class="footer">
+    <p>&copy; 2025 Online Library. All rights reserved.</p>
+  </footer>
+</main>
+
+
+<input type="hidden" id="csrf_token" value="{{ csrf_token }}">
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const scrollBtn = document.getElementById('scroll_btn');
+
+    window.onscroll = function() {
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            scrollBtn.style.display = "block";
+        } else {
+            scrollBtn.style.display = "none";
+        }
+    };
+
+    scrollBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- Handling the Return Button ---
+    document.querySelectorAll(".return-btn").forEach(button => {
+        button.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const bookID = this.getAttribute("data-book-id");
+            const csrfToken = document.getElementById('csrf_token').value;
+
+            fetch(`/return_book/${bookID}/{{ authenticated_user.id }}/`, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": csrfToken,
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data.message);
+                if (data.status === "success") {
+                    
+                    const bookElement = document.getElementById(`borrowed-book-${bookID}`);
+                    if (bookElement) {
+                        bookElement.remove();
+                    }
+                    
+                    // window.location.href = data.redirect;
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while returning the book.");
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+        <header class="header">
+            <h1>Welcome to Our Online Library</h1>
+        </header>
+
+        <main class="content">
+            <section class="introduction">
+            <h2>Discover a World of Books</h2>
+            <p>
+                Explore our extensive collection and find your next favorite read. Our online library offers an easy and efficient way to search for and borrow books.
+            </p>
+            </section>
+
+            <section class="features">
+            <h2>Features</h2>
+            <ul>
+                <li>Search by title, author, or category.</li>
+                <li>Check book availability in real time.</li>
+                <li>Detailed book descriptions and reviews.</li>
+                <li>Borrow books directly online.</li>
+                <li>Manage your borrowed books easily.</li>
+            </ul>
+            </section>
+
+            <section class="cta">
+            <h2>Get Started</h2>
+            <p>
+                If you're new here, create an account to start exploring. If you're a returning user, log in to continue reading.
+            </p>
+            <div class="buttons-Account">
+                <a href="{% url 'signup' %}" class="btn btn-primary">Sign Up</a>
+                <a href="{% url 'login1' %}" class="btn btn-secondary">Login</a>
+            </div>
+            </section>
+        </main>
+        <div id="Featured Book Cover"></div>
+        <button id="scroll_btn">^</button>
+        <footer class="footer">
+            <p>&copy; 2025 Online Library. All rights reserved.</p>
+        </footer>
+
+{% endblock %}
+

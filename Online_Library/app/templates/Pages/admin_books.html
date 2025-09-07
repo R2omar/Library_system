@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Books Management - Edit & Delete</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+</head>
+
+<body class="admin-books-form">
+
+    <div id="navbar-container"></div>
+    
+
+    <header class="header"><h1>Admin Books Management</h1></header>
+
+    <div class="books-container" id="Manage-Books">
+        {% for book in books %}
+        <div class="section" data-book-index="{{ book.bookID }}">
+            <h2>Edit Book - {{ book.title }}</h2>
+
+            <form class="editBookForm" method="POST" enctype="multipart/form-data" action="{% url 'admin_books' %}">
+                {% csrf_token %}
+                <input type="hidden" name="book_id" value="{{ book.bookID }}">
+                <div class="book-image">
+                    <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                </div>
+
+                <input type="submit" name="delete_book" value="Delete" class="deleteBtn" onclick="return confirm('Are you sure you want to delete this book?');" id="Delete">
+
+                <input type="button" value="Edit" class="editBtn" onclick="toggleEditForm('{{ book.bookID }}')">
+
+                <div class="editable hide" id="edit-form-{{ book.bookID }}">
+
+                <!-- Hidden Fields for Update -->
+                    
+                    <label class="editable ">Title:</label>
+                    <input class="edit-title editable " type="text" name="title" value="{{ book.title }}" required>
+
+                    <label class="editable ">Author:</label>
+                    <input class="edit-author editable " type="text" name="author" value="{{ book.author }}" required>
+                    
+
+                    <label class="editable ">Category:</label>
+                    <select class="edit-category editable" name="category">
+                        {% for category in categories %}
+                            <option value="{{ category.id }}" {% if book.category and category.name == book.category.name %}selected{% endif %}>
+                                {{ category.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    
+                    
+
+                    <label class="editable ">Description:</label>
+                    <textarea class="edit-description editable " name="description" required>{{ book.description }}</textarea>
+
+                    <label class="editable ">Status:</label>
+                    <select class="edit-status editable " name="isAvailable">
+                        <option value = True {% if book.isAvailable %}selected{% endif %}>Available</option>
+                        <option value = False {% if not book.isAvailable %}selected{% endif %}>Not Available</option>
+                    </select>
+
+                    <input type="submit" name="update_book" value="Update Book" class="editable">
+                </div>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button id="scroll_btn">^</button>
+
+    <footer class="footer">
+        <p>&copy; 2025 Online Library. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleEditForm(bookId) {
+            var editForm = document.getElementById('edit-form-' + bookId);
+            editForm.classList.toggle('hide');
+        }
+    </script>
+</body>
+
+</html>
+{% endblock %}

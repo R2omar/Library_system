@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %} {# Load static files tag #}
+<header class="header">
+    <h1>Create a New Account</h1>
+</header>
+
+<section class="content_account">
+
+    <form method="post" >
+        {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="error-messages">
+                {% for field in form %}
+                    {% if field.errors %}
+                        <div class="error">{{ field.label }}: {{ field.errors|striptags }}</div>
+                    {% endif %}
+                {% endfor %}
+                {% if form.non_field_errors %}
+                    <div class="error">{{ form.non_field_errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endif %}
+      <label for="username">Username:</label>
+      {{ form.username }}
+      <div class="error-message" id="error-message_username" style="color: red; margin-top: 5px;font-size: 14px;"></div>
+     
+      <label for="email">Email:</label>
+      {{ form.email }}
+      <div class="error-message" id="error-message_email" style="color: red; margin-top: 5px;font-size: 14px;"></div>
+     
+      <label for="password">Password:</label>
+      <div class="password-container" id="password-container" >
+        {{ form.password }}
+        <button type="button" id="togglePassword">👁</button>
+      </div>
+     
+      <label for="confirm_password">Confirm Password:</label>
+      <div class="password-container" id="password-container">
+        {{ form.confirm_password }}
+        <button type="button" id="togglePasswordConfirm">👁</button>
+      </div>
+      <div class="error-message" id="error-message_password" style="color: red; margin-top: 5px;font-size: 14px;"></div>
+     
+      <label for="role">Role:</label>
+      {{ form.role }}
+      <button type="submit" id="SignUp_submit">Create an Account</button>
+    </form>
+    <p>Already have an account? <a href="{% url 'login' %}" id="logInLink">Log In</a></p>
+</section>
+<button id="scroll_btn">^</button>
+<footer class="footer">
+    <p>&copy; 2025 Online Library. All rights reserved.</p>
+</footer>
+<script >
+    // Add event listeners for password toggling
+const togglePassword = document.getElementById('togglePassword');
+const toggleConfirm = document.getElementById('togglePasswordConfirm');
+
+if (togglePassword) {
+  togglePassword.addEventListener('click', () => {
+    const passwordField = document.getElementById('password');
+    if (passwordField) {
+      passwordField.type = passwordField.type === 'password' ? 'text' : 'password';
+    }
+  });
+}
+
+if (toggleConfirm) {
+  toggleConfirm.addEventListener('click', () => {
+    const confirmPasswordField = document.getElementById('confirm_password');
+    if (confirmPasswordField) {
+      confirmPasswordField.type = confirmPasswordField.type === 'password' ? 'text' : 'password';
+    }
+  });
+}
+</script>
+
+<script>
+function clearErrors() {
+    document.querySelectorAll('.error-message').forEach(e => e.textContent = '');
+}
+
+function showError(id, message) {
+    const element = document.getElementById(id);
+    if (element) {
+        element.textContent = message;
+    }
+}
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelector("form").addEventListener("submit", function (e) {
+        clearErrors();
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm_password").value;
+        const isAdmin = document.getElementById("role").value;
+
+        if (username.length < 5 || username.length > 15) {
+            showError("error-message_username", "Username must be between 5 and 15 characters.");
+            e.preventDefault();
+            return;
+        }
+
+        if (!email.endsWith("@gmail.com") || email.length < 15) {
+            showError("error-message_email", "Email must be at least 15 characters and end with @gmail.com.");
+            e.preventDefault();
+            return;
+        }
+
+        if (password.length < 8) {
+            showError("error-message_password", "Password must be at least 8 characters.");
+            e.preventDefault();
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showError("error-message_password", "Passwords do not match.");
+            e.preventDefault();
+            return;
+        }
+    });
+});
+
+
+
+</script>
+{% endblock %}

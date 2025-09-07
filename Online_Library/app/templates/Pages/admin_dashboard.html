@@ -1,0 +1,58 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+    {% load static %}
+    <header class="header">
+        <h1>Admin Dashboard</h1>
+    </header>
+
+    <main class="dashboard">
+       <div class="summary">
+    <h2>Library Status Summary</h2>
+
+    <p id="total-books">
+        Total Books: <span>{{ total_books }}</span>
+    </p>
+
+    <p id="borrowed-books">
+        Borrowed Books: <span>{{ borrowed_books }}</span>
+    </p>
+
+    <p id="available-books">
+        Available Books: <span>{{ available_books }}</span>
+    </p>
+</div>
+
+
+        <div class="links">
+            <h2>Quick Links</h2>
+            <div class="links-grid">
+
+                <a href="{% url 'add_book' %}" class="link-card">
+    <img src="{% static 'imge/add-book.png' %}" alt="Add Book" class="link-icon">
+    <div class="link-title">Add Book</div>
+    <div class="link-desc">Register new books</div>
+</a>
+
+                <a href="{% url 'admin_books' %}" class="link-card">
+                    <img src="{% static 'imge/manage-books.png' %}" alt="Manage Books" class="link-icon">
+                    <div class="link-title">Manage Books</div>
+                    <div class="link-desc">Edit or delete books</div>
+                </a>
+
+                <a href="{% url 'book_list' %}" class="link-card">
+                    <img src="{% static 'imge/available-books.png' %}" alt="Available Books" class="link-icon">
+                    <div class="link-title">Available Books</div>
+                    <div class="link-desc">Browse current inventory</div>
+                </a>
+            </div>
+        </div>
+    </main>
+    <button id="scroll_btn">^</button>
+    <footer class="footer">
+        <p>&copy; 2025 Online Library. All rights reserved.</p>
+    </footer>
+
+    
+{% endblock %}

@@ -1,0 +1,20 @@
+{% load static %}
+<nav>
+  <input type="checkbox" id="check">
+  <label for="check" class="checkbtn">
+    <i class="fas fa-bars"></i>
+  </label>
+  <label class="logo"><a href="{% url 'home' %}">Online Library</a></label>
+  
+  <ul>
+    {% if user.is_authenticated %}
+      {% if user.is_staff %}
+        {% include 'navbar_items/admin_nav_items.html' %}
+      {% else %}
+        {% include 'navbar_items/user_nav_items.html' %}
+      {% endif %}
+    {% else %}
+      {% include 'navbar_items/guest_nav_items.html' %}
+    {% endif %}
+  </ul>
+</nav>

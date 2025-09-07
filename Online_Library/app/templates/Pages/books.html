@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+{% endblock %}
+
+{% block body_class %}books-list{% endblock %}
+
+{% block content %}
+
+     <div id="navbar-container"></div> 
+
+
+    <header class="header"><h1>Books List Page</h1></header>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form class="search-bar" id="book-search-form" action="{% url 'book_list' %}" method="get">
+        {# ... your form fields ... #}
+        <select name="filter">
+            <option value="title" {% if filter_type == 'title' %}selected{% endif %}>Title</option>
+            <option value="author" {% if filter_type == 'author' %}selected{% endif %}>Author</option>
+            <option value="category" {% if filter_type == 'category' %}selected{% endif %}>Category</option>
+            <option value="all" {% if filter_type == 'all' %}selected{% endif %}>All</option>
+        </select>
+        <input type="text" name="query" placeholder="Search books..." required maxlength="20" value="{{ query|default:'' }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="section" id="available-books">
+        <div class="section-title">Available Books</div>
+        {# This container's content will be replaced by AJAX #}
+        <div class="books-container" id="available-books-list">
+            {# Include the snippet for initial render #}
+            {% include 'Pages/available_books_snippet.html' with available_books=available_books authenticated_user=authenticated_user query=query %}
+        </div>
+    </div>
+
+    <div class="section" id="not-available-books">
+        <div class="section-title">Not Available Books</div>
+        {# This container's content will be replaced by AJAX #}
+        <div class="books-container" id="not-available-books-list">
+            {% include 'Pages/not_available_books_snippet.html' with not_available_books=not_available_books authenticated_user=authenticated_user query=query %}
+        </div>
+    </div>
+
+    <button id="scroll_btn">^</button>
+
+    <footer class="footer">
+        <p>&copy; 2025 Online Library. All rights reserved.</p>
+    </footer>
+    <script>
+         function getCookie(name) {
+             let cookieValue = null;
+             if (document.cookie && document.cookie !== '') {
+                 const cookies = document.cookie.split(';');
+                 for (let i = 0; i < cookies.length; i++) {
+                     const cookie = cookies[i].trim();
+                     // Does this cookie string begin with the name we want?
+                     if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                         cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                         break;
+                     }
+                 }
+             }
+             return cookieValue;
+         }
+
+         const csrftoken = getCookie('csrftoken');
+
+
+        const searchForm = document.getElementById('book-search-form');
+        const availableBooksList = document.getElementById('available-books-list');
+        const notAvailableBooksList = document.getElementById('not-available-books-list');
+
+        searchForm.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const formData = new FormData(searchForm);
+            const queryParams = new URLSearchParams(formData).toString();
+
+            fetch(`{% url 'book_list' %}?${queryParams}`, {
+                method: 'GET', 
+                 headers: {
+                    'X-Requested-With': 'XMLHttpRequest', 
+                    
+                 }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(err => {
+                        throw new Error(err.message || `HTTP error! status: ${response.status}`);
+                    }).catch(() => {
+                         throw new Error(`HTTP error! status: ${response.status}`);
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.status === 'success') {
+                    
+                    if (availableBooksList && data.available_html !== undefined) {
+                        availableBooksList.innerHTML = data.available_html;
+                    }
+                    if (notAvailableBooksList && data.not_available_html !== undefined) {
+                        notAvailableBooksList.innerHTML = data.not_available_html;
+                    }
+                     
+                     const newUrl = new URL(window.location.href);
+                     newUrl.search = queryParams;
+                     history.pushState(null, '', newUrl.toString());
+
+                } else {
+                    alert(data.message || 'An error occurred during search.');
+                     console.error('Server response error:', data);
+                }
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+                alert('An error occurred while performing the search: ' + error.message);
+            });
+        });
+        
+    </script>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Utility function to get CSRF token
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    const csrfToken = getCookie('csrftoken');
+    const searchForm = document.getElementById('book-search-form');
+    const availableBooksList = document.getElementById('available-books-list');
+    const notAvailableBooksList = document.getElementById('not-available-books-list');
+
+    // Handle AJAX search
+    searchForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const formData = new FormData(searchForm);
+        const queryParams = new URLSearchParams(formData).toString();
+
+        fetch(`{% url 'book_list' %}?${queryParams}`, {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(err => {
+                    throw new Error(err.message || `HTTP error! status: ${response.status}`);
+                }).catch(() => {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                });
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.status === 'success') {
+                if (availableBooksList && data.available_html !== undefined) {
+                    availableBooksList.innerHTML = data.available_html;
+                }
+                if (notAvailableBooksList && data.not_available_html !== undefined) {
+                    notAvailableBooksList.innerHTML = data.not_available_html;
+                }
+                const newUrl = new URL(window.location.href);
+                newUrl.search = queryParams;
+                history.pushState(null, '', newUrl.toString());
+
+                // Re-bind borrow button listeners after new content is loaded
+                bindBorrowButtons();
+            } else {
+                alert(data.message || 'An error occurred during search.');
+            }
+        })
+        .catch(error => {
+            console.error('Fetch error:', error);
+            alert('An error occurred while performing the search: ' + error.message);
+        });
+    });
+
+    // Handle borrow button click
+    function bindBorrowButtons() {
+        const borrowButtons = document.querySelectorAll('.borrow-btn');
+
+        borrowButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const bookID = this.getAttribute('data-book-id');
+                const userID = this.getAttribute('data-user-id');
+                const btn = this;
+                btn.disabled = true;
+
+                fetch(`/borrow/${bookID}/${userID}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken,
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    
+                    if (data.status === 'success') {
+                        // Hide borrow button and update status text
+                        btn.style.display = 'none';
+                        const statusElement = btn.closest('.book-details').querySelector('.book-status');
+                        if (statusElement) {
+                            statusElement.textContent = 'Status: Not Available';
+                            statusElement.style.color = 'red';
+                        }
+
+                        // Re-trigger form submit to refresh book lists
+                        searchForm.dispatchEvent(new Event('submit'));
+                    } else {
+                        btn.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Borrow error:', error);
+                    alert('An error occurred while borrowing the book.');
+                    btn.disabled = false;
+                });
+            });
+        });
+    }
+
+    // Initial binding
+    bindBorrowButtons();
+});
+</script>
+    {% endblock %}
+
+
+

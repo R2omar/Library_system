@@ -1,0 +1,67 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Font Awesome Link for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <script>
+    document.cookie = "csrftoken={{ csrf_token }}";
+  </script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body >
+
+  {% block content %}
+  {% endblock %}
+  
+  <div id="navbar-container"></div>
+  
+  <script>
+      fetch("{% url 'nav1' %}")
+          .then(response => response.text())
+          .then(html => {
+              document.getElementById("navbar-container").innerHTML = html;  
+              const navLinks = document.querySelectorAll("#navbar-container nav ul li a"); 
+  
+              let currentPath = window.location.pathname;
+  
+              const normalizePath = (path) => {
+                  if (path === '/') {
+                      return '/';
+                  }
+                  return path.endsWith('/') ? path.slice(0, -1) : path;
+              };
+  
+              const normalizedCurrentPath = normalizePath(currentPath);
+              console.log("Current path:", normalizedCurrentPath);
+  
+              navLinks.forEach(link => {
+                  let linkHref = link.getAttribute("href");
+  
+                  if (!linkHref || linkHref.trim() === "") {
+                      return;
+                  }
+  
+                  const normalizedLinkHref = normalizePath(linkHref);
+                  console.log("Link href:", normalizedLinkHref);
+  
+  
+                  if (normalizedLinkHref === normalizedCurrentPath) {
+                      link.classList.add("active");
+                      console.log("Added active class to:", link);
+                  } else {
+                      link.classList.remove("active");
+                  }
+              });
+          })
+          .catch(error => console.error("Failed to load navbar:", error));
+  
+  </script>
+  
+  <script src="{% static 'js/scrollButton.js' %}"></script>
+  {# This Navbar.js seems replaced by the inline fetch #}
+  </body>
+  </html>

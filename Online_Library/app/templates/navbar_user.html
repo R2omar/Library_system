@@ -1,0 +1,28 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+     <!-- Font Awesome Link for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+</head>
+
+
+<body>
+    
+        <nav>
+            <input type="checkbox" id="check">
+            <label for="check" class = "checkbtn">
+                <i class="fas fa-bars"></i>
+            </label>
+            <label class = "logo"><a href="{% url 'home' %}">Online Library</a></label>
+            <ul>
+                <li><a  href="{% url 'book_list' %}">Books</a></li>
+                <li><a href="{% url 'user_borrowed_books' %}">Borrowed Books</a></li>
+                <li><a href="{% url 'logout1' %}" id = "logOut">Log Out</a></li>
+            </ul>
+        </nav>      
+</body>
+</html>

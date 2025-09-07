@@ -1,0 +1,24 @@
+{% load static %} {# REQUIRED at the top of the snippet #}
+
+{% if not_available_books %}
+    {% for book in not_available_books %}
+        <div class="book-card" >
+             {# Clicking the image/details area navigates to the detail page #}
+             <div class="book-image"onclick="window.location.href = '{% url 'book_detail' book.bookID %}'" style="cursor: pointer;">
+                 {% if book.image %}
+                     <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                 {% else %}
+                     <img src="{% static 'images/default_book_cover.png' %}" alt="No cover available">
+                 {% endif %}
+             </div>
+             <div class="book-details">
+                 <p class="book-title"><strong>{{ book.title }}</strong></p>
+                 <p class="book-status">Not Available</p>
+                 {# No borrow button for not available books #}
+             </div>
+         </div>
+    {% endfor %}
+{% else %}
+    {# Add the query variable if you want the message to include it #}
+    <p>No not available books found{% if query %} matching your search "{{ query }}"{% endif %}.</p>
+{% endif %}

@@ -1,0 +1,29 @@
+
+{% extends 'base,html' %}
+
+{% block content %}
+<main class="borrowed-books-container">
+
+<div class="container">
+    <header class="header"><h1>Your Borrowed Books</h1></header>
+
+    <div class="borrowed-books">
+
+        <div class="book-item">
+            <img src="succes.jpg" alt="Success Book Cover" class="book-cover">
+            <div class="book-info">
+                <div class="book-title">Wise Steps For Success</div>
+                <div class="book-author">James Clear</div>
+                <div>Borrowed: 2023-11-01</div>
+                <div class="due-date">Due: 2023-12-01</div>
+                <div class="status">On time</div>
+            </div>
+        </div>
+    </div>
+</div>
+<button id="scroll_btn">^</button>
+<footer class="footer">
+    <p>&copy; 2025 Online Library. All rights reserved.</p>
+</footer>
+    </main>
+{% endblock %}

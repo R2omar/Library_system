@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .book-details-cover {
+        width: 200px; 
+        height: auto;
+        display: block;
+        margin: 10px auto;
+    }
+    .author{
+        text-align: center;
+    }
+    img{
+        border-width: 5px;
+        border-color: mediumaquamarine;
+        border-style: solid;
+    }
+</style>
+
+<main class="book-detail">
+    <div class="container">
+        <header class="header">
+            <h1>{{ book.title }}</h1>
+        </header>
+
+        {% if book.image %}
+            <img src="{{ book.image.url }}" alt="Book Cover" class="book-details-cover">
+        {% endif %}
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Category:</strong> {{ book.category.name }}</p>
+        <p><strong>Description:</strong> {{ book.description }}</p>
+
+        {% if book.isAvailable %}
+            <p style="color:green;"><strong>Status:</strong> Available</p>
+            {% if not authenticated_user.is_admin %}
+                <form id="borrow-form">
+                
+                <button type="button" class="borrow-btn" id="borrow-btn" data-book-id="{{ book.bookID }}" data-user-id="{{ authenticated_user.id }}">Borrow Book</button>
+                </form>
+
+            {% endif %}
+        {% else %}
+            <p style="color:red;"><strong>Status:</strong> Not Available</p>
+        {% endif %}
+
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">Back to Book List</a>
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    const csrfToken = getCookie('csrftoken');
+
+    const borrowBtn = document.getElementById('borrow-btn');
+    if (!borrowBtn) return;
+
+    borrowBtn.addEventListener('click', function() {
+        const bookID = this.getAttribute('data-book-id');
+        const userID = this.getAttribute('data-user-id');
+
+        borrowBtn.disabled = true; // Disable immediately to prevent double click
+
+        fetch(`/borrow/${bookID}/${userID}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrfToken,
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+    
+    if (data.status === 'success') {
+
+        borrowBtn.style.display = "none";
+
+        // Update status text:
+        const statusElement = document.querySelector('p[style*="color:green"]'); // find the green status paragraph
+        if (statusElement) {
+            statusElement.textContent = "Status: Not Available";
+            statusElement.style.color = "red";
+        }
+    } else {
+        borrowBtn.disabled = false; // Re-enable if failed
+    }
+})
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while borrowing the book.');
+            borrowBtn.disabled = false; // Re-enable on error
+        });
+    });
+});
+</script>
+
+{% endblock %}

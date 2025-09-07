@@ -1,0 +1,24 @@
+
+ {% extends 'base.html' %}
+ {% load static %}
+{% block content %}
+  <header class="header">
+    <h1>Featured Book</h1>
+  </header>
+  <div class="book-container">
+    <div class="featured-book-card">
+      <img src="{% static 'imge/book1.jpg' %}"  alt="Featured Book Cover">
+      <div class="book-info">
+        <h2>Harry Potter and the Deathly Hallows</h2>
+        <p>
+          A spellbinding conclusion to the legendary saga, filled with courage, sacrifice, and the ultimate battle between good and evil. Journey through a world of magic where every moment is charged with suspense and destiny awaits.
+        </p>
+        <a href="{% url 'signup' %}" class="btn btn-primary">Learn More</a>
+      </div>
+    </div>
+  </div>
+  <button id="scroll_btn">^</button>
+  <footer class="footer">
+    <p>&copy; 2025 Online Library. All rights reserved.</p>
+</footer>
+{% endblock %}
